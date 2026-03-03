@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DC ESPORT</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Orbitron', sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#000,#0a0f2c,#000);
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+}
+
+/* Fondo animado */
+body::before{
+content:"";
+position:fixed;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle at 20% 30%, #ff000040, transparent 40%),
+radial-gradient(circle at 80% 70%, #0011ff40, transparent 40%);
+animation:moveBg 8s linear infinite;
+z-index:-1;
+}
+
+@keyframes moveBg{
+0%{transform:translate(-20%,-20%)}
+50%{transform:translate(-10%,-10%)}
+100%{transform:translate(-20%,-20%)}
+}
+
+.section{
+display:none;
+padding:40px;
+animation:fade 0.6s ease;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+h1{
+text-align:center;
+font-size:42px;
+margin-bottom:40px;
+color:#ff0000;
+text-shadow:0 0 20px red,0 0 30px blue;
+}
+
+h2{
+margin-bottom:20px;
+color:#00aaff;
+}
+
+.card{
+background:rgba(15,15,15,0.85);
+padding:30px;
+border-radius:20px;
+margin:30px auto;
+width:95%;
+border:2px solid #0011ff;
+box-shadow:0 0 25px red,0 0 35px blue;
+}
+
+button{
+padding:12px 25px;
+margin:8px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-weight:bold;
+color:white;
+background:linear-gradient(45deg,#ff0000,#0011ff);
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px red,0 0 20px blue;
+}
+
+.back{
+background:#222;
+}
+
+/* LOGIN */
+#login{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.login-box{
+background:rgba(15,15,15,0.95);
+padding:40px;
+border-radius:20px;
+width:350px;
+text-align:center;
+border:2px solid red;
+box-shadow:0 0 30px red,0 0 40px blue;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #333;
+background:#111;
+color:white;
+}
+
+input:focus{
+outline:none;
+border:1px solid #0011ff;
+box-shadow:0 0 10px #0011ff;
+}
+
+/* CARTAS MVP */
+.mvp-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+margin-top:20px;
+}
+
+.mvp-card{
+background:linear-gradient(145deg,#1a0033,#2b0066,#1a0033);
+border-radius:25px;
+padding:20px;
+color:white;
+box-shadow:0 0 25px #a020f0, 0 0 50px #6a00ff;
+transition:0.4s;
+border:3px solid #b266ff;
+text-align:center;
+}
+
+.mvp-card:hover{
+transform:scale(1.07);
+box-shadow:0 0 40px #d580ff, 0 0 80px #8a2be2;
+}
+
+.mvp-rating{
+font-size:40px;
+font-weight:900;
+color:#ffd700;
+text-shadow:0 0 15px gold;
+}
+
+.mvp-name{
+margin-top:10px;
+font-size:16px;
+font-weight:bold;
+border-top:1px solid rgba(255,255,255,0.3);
+padding-top:10px;
+}
+
+.mvp-stats{
+margin-top:10px;
+font-size:14px;
+}
+
+.mvp-stats p{
+margin:4px 0;
+}
+
+.gold-card{
+background:linear-gradient(145deg,#ffd700,#ffcc00,#ffd700);
+color:black;
+border:3px solid gold;
+box-shadow:0 0 40px gold,0 0 80px orange;
+transform:scale(1.05);
+}
+
+.normal-card{
+background:linear-gradient(145deg,#1a0033,#2b0066,#1a0033);
+}
+
+.mvp-card{
+perspective:1000px;
+cursor:pointer;
+}
+
+.card-inner{
+transition:transform 0.8s;
+transform-style:preserve-3d;
+}
+
+.mvp-card.flip .card-inner{
+transform:rotateY(360deg);
+}
+
+.foto{
+width:80px;
+height:80px;
+border-radius:50%;
+margin:10px 0;
+border:3px solid white;
+}
+
+.pais{
+font-size:20px;
+margin:5px 0;
+}
+
+.mvp-card::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(120deg,transparent,rgba(255,255,255,0.3),transparent);
+transform:translateX(-100%);
+transition:0.5s;
+}
+
+.mvp-card:hover::before{
+transform:translateX(100%);
+}
+
+/* ===== ANIMACIÓN SOBRE FIFA ===== */
+
+.pack-screen{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#001f3f,#003366,#000814);
+    overflow:auto;
+    padding:40px;
+}
+
+/* Scroll personalizado */
+.pack-screen::-webkit-scrollbar{
+width:10px;
+}
+.pack-screen::-webkit-scrollbar-thumb{
+background:linear-gradient(#ff0000,#0011ff);
+border-radius:10px;
+}
+
+.pack{
+width:200px;
+height:300px;
+background:linear-gradient(145deg,#111,#222);
+border-radius:15px;
+box-shadow:0 0 40px gold;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:22px;
+color:white;
+cursor:pointer;
+animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+from{transform:scale(1);}
+to{transform:scale(1.08);}
+}
+
+.reveal{
+animation:flash 1s forwards;
+}
+
+@keyframes flash{
+0%{transform:scale(1);}
+50%{transform:scale(1.3); background:gold;}
+100%{transform:scale(0); opacity:0;}
+}
+
+/* ===== TIPOS DE CARTAS ===== */
+
+.icon-card{
+background:linear-gradient(145deg,#ffffff,#e5e5e5,#ffffff);
+color:black;
+border:3px solid #c0c0c0;
+box-shadow:0 0 40px white;
+}
+
+.toty-card{
+background:linear-gradient(145deg,#001aff,#0044ff,#001aff);
+border:3px solid gold;
+box-shadow:0 0 40px gold;
+}
+
+.legend-card{
+background:linear-gradient(145deg,#6a00ff,#9b00ff,#6a00ff);
+border:3px solid #ff00ff;
+box-shadow:0 0 40px #ff00ff;
+}
+
+.season-badge{
+position:absolute;
+top:10px;
+right:10px;
+background:red;
+padding:5px 10px;
+border-radius:10px;
+font-size:12px;
+}
+
+/* ===== INTRO CINEMATOGRÁFICA ===== */
+.intro-screen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:10000;
+animation:introFade 4s forwards;
+}
+
+.intro-logo{
+font-size:60px;
+color:red;
+text-shadow:0 0 30px red,0 0 60px blue;
+animation:introZoom 3s ease;
+}
+
+@keyframes introZoom{
+0%{transform:scale(0.3); opacity:0;}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+@keyframes introFade{
+0%{opacity:1;}
+85%{opacity:1;}
+100%{opacity:0; visibility:hidden;}
+}
+
+/* ===== PARTICULAS ===== */
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+z-index:9998;
+}
+
+/* ===== TROFEO ANIMADO ===== */
+.trophy{
+font-size:30px;
+animation:float 2s ease-in-out infinite alternate;
+}
+
+@keyframes float{
+from{transform:translateY(0);}
+to{transform:translateY(-10px);}
+}
+
+/* ===== MODO FINAL CHAMPIONS ===== */
+.champion-glow{
+animation:champion 2s infinite alternate;
+}
+
+@keyframes champion{
+from{box-shadow:0 0 20px gold;}
+to{box-shadow:0 0 60px gold,0 0 100px red;}
+}
+
+/* ===== MODO ROJO INTENSO ===== */
+.red-mode{
+background:linear-gradient(135deg,#000,#200000,#000);
+}
+
+.red-mode .card{
+border:2px solid red;
+box-shadow:0 0 30px red;
+}
+
+.red-mode h1{
+color:#ff2222;
+text-shadow:0 0 30px red;
+}
+
+/* ===== FUEGOS ARTIFICIALES ===== */
+.firework{
+position:fixed;
+width:5px;
+height:5px;
+background:gold;
+border-radius:50%;
+animation:explode 1s ease-out forwards;
+}
+
+@keyframes explode{
+0%{transform:scale(1);}
+100%{transform:scale(20); opacity:0;}
+}
+
+/* ===== MAPA ===== */
+.map-container{
+text-align:center;
+margin-top:30px;
+}
+
+.country{
+display:inline-block;
+margin:10px;
+padding:15px 25px;
+border-radius:15px;
+background:linear-gradient(45deg,#0011ff,#ff0000);
+cursor:pointer;
+transition:0.3s;
+}
+
+.country:hover{
+transform:scale(1.1);
+box-shadow:0 0 20px gold;
+}
+
+.kill-bar{
+width:100%;
+height:12px;
+background:#222;
+border-radius:10px;
+margin-bottom:5px;
+overflow:hidden;
+}
+
+.kill-fill{
+height:100%;
+background:linear-gradient(90deg,#0011ff,#ff0000);
+transition:width 1s ease;
+}
+
+body{
+background:
+radial-gradient(circle at center, #001133 0%, #000 70%),
+url("https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=1600") no-repeat center center fixed;
+background-size:cover;
+}
+
+.champion-screen{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:radial-gradient(circle,gold,black);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:50000;
+animation:fadeIn 0.5s;
+}
+
+.champion-box{
+text-align:center;
+font-size:50px;
+color:white;
+text-shadow:0 0 30px gold,0 0 60px red;
+animation:zoomChampion 1s ease;
+}
+
+.champion-name{
+font-size:60px;
+margin-top:20px;
+color:gold;
+}
+
+@keyframes zoomChampion{
+0%{transform:scale(0.3); opacity:0;}
+100%{transform:scale(1);}
+}
+
+.leader-overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:40000;
+animation:fade 0.5s;
+}
+
+.leader-box{
+text-align:center;
+font-size:45px;
+color:gold;
+text-shadow:0 0 20px gold;
+animation:zoomLeader 0.8s ease;
+}
+
+.leader-name{
+font-size:55px;
+margin-top:15px;
+color:white;
+}
+
+@keyframes zoomLeader{
+0%{transform:scale(0.5); opacity:0;}
+100%{transform:scale(1);}
+}
+
+html,body{
+width:100%;
+height:100%;
+overflow-x:hidden;
+}
+
+@media(max-width:768px){
+
+.card{
+width:100%;
+padding:20px;
+}
+
+.mvp-grid{
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+}
+
+.mvp-card{
+width:100%;
+}
+
+table{
+font-size:12px;
+}
+
+}
+
+.zoom-controls{
+position:fixed;
+bottom:20px;
+right:20px;
+z-index:100000;
+}
+
+.zoom-controls button{
+padding:10px 15px;
+font-size:18px;
+margin:5px;
+}
+
+.foto{
+width:90px;
+height:90px;
+border-radius:50%;
+margin:10px auto;
+display:block;
+border:3px solid gold;
+box-shadow:0 0 20px gold;
+object-fit:cover;
+}
+
+
+.team-logo-container{
+    width:130px;
+    height:130px;
+    background:white;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.team-logo-container img{
+    width:80%;
+    height:80%;
+    object-fit:contain;
+}
+
+.roster-container{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap:20px;
+    padding:40px;
+}
+
+.roster-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:20px;
+margin-bottom:30px;
+}
+
+
+.team-logo-container{
+width:120px;
+height:120px;
+background:rgb(86, 169, 237);
+display:flex;
+align-items:center;
+justify-content:center;
+margin:auto;
+border-radius:15px;
+padding:10px;
+}
+
+.team-logo-container img{
+max-width:100%;
+max-height:100%;
+object-fit:contain;
+}
+
+.roster-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+    margin-top:20px;
+    margin-bottom:40px;
+}
+
+.team-card{
+    background:#111;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    transition:0.3s;
+    border:1px solid #222;
+}
+
+.team-card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px #00aaff;
+}
+
+.rol-badge{
+background:linear-gradient(45deg,#ff0000,#0011ff);
+padding:5px 10px;
+border-radius:10px;
+display:inline-block;
+margin-top:8px;
+font-size:13px;
+box-shadow:0 0 10px red;
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+<div class="login-box">
+<h1>🔥 DC ESPORT 🔥</h1>
+<input type="text" id="user" placeholder="Usuario">
+<input type="password" id="pass" placeholder="Contraseña">
+<button onclick="login()">INGRESAR</button>
+<p id="error" style="color:#ff4d4d;"></p>
+<img src="img/red.png" style="width:120px;margin-bottom:20px;">
+</div>
+</div>
+
+<div style="position:fixed;top:15px;right:20px;font-size:20px;color:gold;">
+<span id="coinDisplay">💰 0</span>
+</div>
+
+<div id="menu" class="section">
+<h1>DC ESPORT</h1>
+<div style="text-align:center;">
+<button onclick="login()">Ingresar</button>
+<button onclick="irCompetitivo()">🏆 Área Competitiva</button>
+<button onclick="verGraficos()">📈 Torneo Mundial</button>
+<button onclick="abrirPack()">💎 Abrir Pack</button>
+<button onclick="predecirCampeon()">🤖 IA Predicción</button>
+<button onclick="modoChampions()">🏆 Champions League</button>
+<button onclick="evolucionJugador()">📈 Evolución Jugador</button>
+<button onclick="tablaSudamericana()">🌎 Tabla Sudamericana</button>
+<button onclick="abrirMercado()">💰 Mercado de Fichajes</button>
+<button onclick="simularTorneo()">📈 Simular Torneo</button>
+<button onclick="balonDeOro()">🏆 Balón de Oro</button>
+<button onclick="abrirModoCarrera()">🏟 Modo Carrera</button>
+<button onclick="abrirRooster()">👥 ROOSTER DC</button>
+</div>
+</div>
+
+<div id="competitivo" class="section">
+<div id="victorias" class="section">
+<h1>📊 VICTORIAS HISTÓRICAS</h1>
+<div id="contenidoVictorias"></div>
+<button class="back" onclick="mostrar('menu')">⬅ Volver</button>
+</div>
+<h1>MVP HISTÓRICO</h1>
+<div id="contenido"></div>
+<button class="back" onclick="mostrar('menu')">⬅ Volver</button>
+</div>
+
+
+</div>
+</div>
+<script>
+
+function cerrarPantalla(){
+let pantalla = document.querySelector(".pack-screen");
+if(pantalla) pantalla.remove();
+}
+
+let monedas = parseInt(localStorage.getItem("monedas")) || 5000;
+
+localStorage.setItem("monedas", monedas);
+let modoCarrera = JSON.parse(localStorage.getItem("modoCarrera")) || {
+nombreClub: "DC LEGENDS",
+nivel: 1,
+presupuesto: 100000,
+plantilla: [],
+fans: 1000,
+titulos: 0
+};
+
+function guardarCarrera(){
+localStorage.setItem("modoCarrera", JSON.stringify(modoCarrera));
+}
+
+function abrirModoCarrera(){
+
+let pantalla=document.createElement("div");
+pantalla.className="pack-screen";
+
+pantalla.innerHTML=`
+<div class="card" style="width:600px">
+<h1>🏟 ${modoCarrera.nombreClub}</h1>
+<p>⭐ Nivel: ${modoCarrera.nivel}</p>
+<p>💰 Presupuesto: ${modoCarrera.presupuesto}</p>
+<p>👥 Fans: ${modoCarrera.fans}</p>
+<p>🏆 Títulos: ${modoCarrera.titulos}</p>
+
+<button onclick="jugarTemporadaCarrera()">🎮 Jugar Temporada</button>
+<button onclick="verPlantilla()">👥 Ver Plantilla</button>
+<br><br>
+<button onclick="cerrarPantalla()">⬅ Volver</button>
+</div>
+`;
+
+document.body.appendChild(pantalla);
+}
+
+function jugarTemporadaCarrera(){
+
+let rendimiento = Math.random();
+
+if(rendimiento > 0.6){
+modoCarrera.titulos++;
+modoCarrera.fans += 500;
+modoCarrera.presupuesto += 50000;
+alert("🏆 ¡Ganaste la temporada!");
+}else{
+modoCarrera.fans += 100;
+modoCarrera.presupuesto += 10000;
+alert("⚔ Temporada aceptable");
+}
+
+modoCarrera.nivel++;
+guardarCarrera();
+}
+
+function actualizarMonedas(){
+document.getElementById("coinDisplay").innerText = "💰 " + monedas;
+}
+
+const sonidoCampeon = new Audio("https://assets.mixkit.co/sfx/preview/mixkit-video-game-win-2016.mp3");
+sonidoCampeon.volume = 0.7;
+
+const voz = window.speechSynthesis;
+
+actualizarMonedas();
+
+function narrar(texto){
+let speech = new SpeechSynthesisUtterance(texto);
+speech.lang = "es-ES";
+speech.rate = 1;
+speech.pitch = 1;
+voz.speak(speech);
+}
+
+let temporadaActual = localStorage.getItem("temporada") || 1;
+let campeonesMostrados = JSON.parse(localStorage.getItem("campeones")) || {};
+let topActual = null;
+/* 🎵 MUSICA TORNEO */
+const musica = new Audio("https://cdn.pixabay.com/audio/2022/10/16/audio_9d6cbf57f4.mp3");
+musica.loop=true;
+musica.volume=0.4;
+
+/* 🎬 INTRO */
+window.onload=()=>{
+
+const intro=document.createElement("div");
+intro.className="intro-screen";
+
+intro.innerHTML=`
+<div style="text-align:center">
+<div style="font-size:25px;color:white;letter-spacing:5px;">DC STUDIOS</div>
+<div class="intro-logo">DC ESPORT</div>
+<div style="margin-top:30px;font-size:20px;color:gold;">
+LA NUEVA ERA DEL COMPETITIVO
+</div>
+</div>
+`;
+
+document.body.appendChild(intro);
+
+let sonido=new Audio("https://assets.mixkit.co/sfx/preview/mixkit-cinematic-trailer-epic-hit-609.mp3");
+sonido.volume=0.7;
+sonido.play();
+
+setTimeout(()=>{
+intro.remove();
+musica.play();
+},5000);
+
+iniciarParticulas();
+};
+
+/* 🎇 PARTICULAS */
+function iniciarParticulas(){
+const canvas=document.createElement("canvas");
+document.body.appendChild(canvas);
+const ctx=canvas.getContext("2d");
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+for(let i=0;i<120;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*3+1,
+dx:(Math.random()-0.5)*2,
+dy:(Math.random()-0.5)*2
+});
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="rgba(255,0,0,0.7)";
+ctx.fill();
+
+p.x+=p.dx;
+p.y+=p.dy;
+
+if(p.x<0||p.x>canvas.width)p.dx*=-1;
+if(p.y<0||p.y>canvas.height)p.dy*=-1;
+});
+
+requestAnimationFrame(animate);
+}
+
+animate();
+}
+
+/* LOGIN */
+function login(){
+alert("Se ejecutó login");
+
+const u = document.getElementById("user").value.trim().toUpperCase();
+const p = document.getElementById("pass").value.trim();
+
+if(u === "DC ESPORT" && p === "1234"){
+    
+    document.getElementById("login").style.display = "none";
+    document.getElementById("menu").style.display = "block";
+
+} else {
+    document.getElementById("error").innerText = "❌ Usuario o contraseña incorrectos";
+}
+
+}
+
+function irCompetitivo(){
+    document.getElementById("menu").style.display = "none";
+    document.getElementById("competitivo").style.display = "block";
+    generarMVP();
+}
+function mostrar(id){
+    document.querySelectorAll(".section").forEach(sec=>{
+        sec.style.display="none";
+    });
+    document.getElementById(id).style.display="block";
+}
+
+/* ===== DATOS COMPLETOS ===== */
+
+function crearJugador(n,m,k,pais,foto){
+return {n,m,k,pais,foto};
+}
+
+const fotoDefault="https://i.imgur.com/1XKQ9ZQ.png";
+
+const datos={
+
+2019:[
+crearJugador("DC HADES",3,31,"🇵🇪","img/hades.jpg"),
+crearJugador("DC PATÓN",3,29,"🇵🇪","img/caleb.jpg"),
+crearJugador("DC JOSUE",2,18,"🇵🇪","img/josue.jpg"),
+crearJugador("DC MARIO",1,8,"🇨🇱","img/mario.jpg")
+],
+
+2020:[
+crearJugador("DC PATÓN",6,71,"🇵🇪","img/caleb.jpg"),
+crearJugador("DC HADES",5,59,"🇵🇪","img/hades.jpg"),
+crearJugador("DC MARIO",5,63,"🇨🇱","img/mario.jpg"),
+crearJugador("DC PERSEO",4,46,"🇵🇪","img/johan.jpg"),
+crearJugador("DC PORTARO",2,32,"🇵🇪","img/dc.jpg"),
+crearJugador("DC MARJORY",2,29,"🇵🇪","img/marjory.jpg"),
+crearJugador("DC ANDREA",2,21,"🇵🇪","img/andrea.jpg"),
+crearJugador("DC MEIER",2,15,"🇵🇪","img/meier.jpg"),
+crearJugador("DC NOVOA",1,11,"🇵🇪","img/cele.jpg"),
+crearJugador("DC JOSUE",1,9,"🇵🇪","img/josue.jpg")
+],
+
+2021:[
+crearJugador("DC PORTARO",8,101,"🇵🇪","img/dc.jpg"),
+crearJugador("DC ALONSO",6,87,"🇵🇪","img/dc.jpg"),
+crearJugador("DC MARLON",4,52,"🇵🇪","img/marlon.jpg"),
+crearJugador("DC PERSEO",2,32,"🇵🇪","img/johan.jpg"),
+crearJugador("DC PATÓN",1,8,"🇵🇪","img/caleb.jpg")
+],
+
+2022:[
+crearJugador("DC MAURI",2,19,"🇦🇷","img/mauri.jpg"),
+crearJugador("DC CATALINA",2,12,"🇨🇱","img/cata.jpg"),
+crearJugador("DC PORTARO",1,22,"🇵🇪","img/dc.jpg"),
+crearJugador("DC MARLON",1,17,"🇵🇪","img/marlon.jpg"),
+crearJugador("DC ALONSO",1,7,"🇵🇪","img/dc.jpg")
+],
+
+2023:[
+crearJugador("DC MARLON",6,130,"🇵🇪","img/marlon.jpg"),
+crearJugador("DC PATÓN",3,38,"🇵🇪","img/caleb.jpg"),
+crearJugador("DC WALYY",2,37,"🇵🇪","img/waly.jpg"),
+crearJugador("DC KCHA GRINGAS",2,42,"🇵🇪","img/gringas.jpg"),
+crearJugador("DC SAYU",2,24,"🇵🇪","img/sayu.jpg"),
+crearJugador("DC GARCIA",2,20,"🇵🇾","img/garcia.jpg"),
+crearJugador("DC ÑENGO",2,24,"🇦🇷","img/ñengo.jpg"),
+crearJugador("DC FERCHU",1,31,"🇨🇱","img/ferchu.jpg"),
+crearJugador("DC DREW",1,30,"🇵🇪","img/drew.jpg"),
+crearJugador("DC REYES",1,28,"🇵🇪","img/reyes.jpg"),
+crearJugador("DC SERGI",1,25,"🇦🇷","img/sergi.jpg"),
+crearJugador("DC PERSEO",1,20,"🇵🇪","img/johan.jpg"),
+crearJugador("DC MAURI",1,17,"🇦🇷","img/mauri.jpg"),
+crearJugador("DC MAY",1,7,"🇦🇷","img/may.jpg"),
+crearJugador("DC MORENO",1,6,"🇦🇷","img/moreno.jpg")
+],
+
+2024:[
+crearJugador("DC MARLON",5,102,"🇵🇪","img/marlon.jpg"),
+crearJugador("DC VIDAL",5,63,"🇺🇾","img/vidal.jpg"),
+crearJugador("DC PARDO",3,42,"🇧🇴","img/pardo.jpg"),
+crearJugador("DC JOAKITO",3,32,"🇨🇱","img/juakito.jpg"),
+crearJugador("DC PATÓN",2,38,"🇵🇪","img/caleb.jpg"),
+crearJugador("DC DRAGO",2,24,"🇵🇪","img/drago.jpg"),
+crearJugador("DC MAURI",1,16,"🇦🇷","img/mauri.jpg"),
+crearJugador("DC DANIXX",1,15,"🇵🇪","img/danix.jpg"),
+crearJugador("DC KETIÑA",1,15,"🇦🇷","img/jairus.jpg"),
+crearJugador("DC JDIEGO",1,13,"🇦🇷","img/diego.jpg"),
+crearJugador("DC PANDA",1,11,"🇧🇴","img/panda.jpg"),
+crearJugador("DC MATEO",1,11,"🇦🇷","img/mateo.jpg"),
+crearJugador("DC EXSON",1,10,"🇵🇪","img/exson.jpg"),
+crearJugador("DC BOO",1,8,"🇦🇷","img/boo.jpg"),
+crearJugador("DC MANU",1,7,"🇦🇷","img/manu.jpg"),
+crearJugador("DC WALYY",1,6,"🇵🇪","img/waly.jpg"),
+crearJugador("DC ARLEK",1,4,"🇵🇪","img/arlek.jpg")
+],
+
+2025:[
+crearJugador("DC FACU",5,80,"🇦🇷","img/facu.jpg"),
+crearJugador("DC ELAR",4,72,"🇵🇪","img/elar.jpg"),
+crearJugador("DC MARLON",2,59,"🇵🇪","img/marlon.jpg"),
+crearJugador("DC VIDAL",2,27,"🇺🇾","img/vidal.jpg"),
+crearJugador("DC REYES",2,40,"🇵🇪","img/reyes.jpg"),
+crearJugador("DC CEJAS",2,37,"🇵🇪","img/cejas.jpg"),
+crearJugador("DC VEXI",2,35,"🇧🇴","img/vexi.jpg"),
+crearJugador("DC JDIEGO",1,16,"🇵🇪","img/diego.jpg"),
+crearJugador("DC JESU",1,15,"🇨🇱","img/jesu.jpg"),
+crearJugador("DC SEBAS JE",1,14,"🇵🇪","img/sebas.jpg"),
+crearJugador("DC LIZ",1,14,"🇵🇾","img/liz.jpg"),
+crearJugador("DC SAYU",1,13,"🇵🇪","img/sayu.jpg"),
+crearJugador("DC MAU",1,10,"🇦🇷","img/mau.jpg"),
+crearJugador("DC PERSEO",1,6,"🇵🇪","img/johan.jpg"),
+crearJugador("DC TYRONE",1,6,"🇨🇱","img/tyron.jpg")
+],
+
+2026:[
+crearJugador("DC ELAR",7,190,"🇵🇪","img/elar.jpg"),
+crearJugador("DC MARLON",6,109,"🇵🇪","img/marlon.jpg"),
+crearJugador("DC CULIÉ",6,64,"🇦🇷","img/benja.jpg"),
+crearJugador("DC VALENTINA",5,125,"🇦🇷","img/valentina.jpg"),
+crearJugador("DC DAGXZK1NG",5,58,"🇨🇱","img/dago.jpg"),
+crearJugador("DC JXSU",4,76,"🇨🇱","img/jesu.jpg"),
+crearJugador("DC IZZA",2,29,"🇨🇱","img/izza.jpg"),
+crearJugador("DC VIDAL",2,28,"🇺🇾","img/vidal.jpg"),
+crearJugador("DC XENEIZE",2,21,"🇦🇷","img/brandon.jpg"),
+crearJugador("DC KEVIN",1,37,"🇦🇷","img/kevin.jpg"),
+crearJugador("DC ZAMIRA",1,29,"🇦🇷","img/zamira.jpg"),
+crearJugador("DC LXTA",1,24,"🇵🇪","img/lita.jpg"),
+crearJugador("DC MIRAZAXR",1,19,"🇦🇷","img/miraza.jpg"),
+crearJugador("DC DRAGO",1,10,"🇵🇪","img/drago.jpg"),
+crearJugador("DC JEAN",1,9,"🇵🇪","img/jean.jpg"),
+crearJugador("DC POCHI",1,8,"🇦🇷","img/joha.jpg"),
+crearJugador("DC SEBAS JE",1,6,"🇵🇪","img/sebas.jpg"),
+crearJugador("DC REZE",1,4,"🇧🇴","img/ruth.jpg")
+]
+
+};
+
+/* ORDEN */
+function ordenar(a,b){
+return (b.k + b.m*10)-(a.k + a.m*10);
+}
+
+/* ============================= */
+/* 🔥 SISTEMA MVP PRO MUNDIAL 🔥 */
+/* ============================= */
+
+function generarMVP(){
+
+let html="";
+let rankingGlobal={};
+let rankingPais={};
+let topActual=null;
+
+/* ================= */
+/* 📅 RECORRER AÑOS */
+/* ================= */
+
+for(let year in datos){
+
+datos[year].sort(ordenar);
+
+let totalMVPYear=0;
+
+html+=`<div class="card">
+<h2>🏆 ${year}</h2>
+<div class="mvp-grid">`;
+
+datos[year].forEach((j,index)=>{
+
+let rating=Math.min(99,Math.round((j.k/2)+(j.m*3)));
+
+totalMVPYear+=j.m;
+
+/* ===== RANKING GLOBAL ===== */
+
+if(!rankingGlobal[j.n]){
+rankingGlobal[j.n]={m:0,k:0,pais:j.pais};
+}
+
+rankingGlobal[j.n].m+=j.m;
+rankingGlobal[j.n].k+=j.k;
+
+/* ===== RANKING PAÍS ===== */
+
+if(!rankingPais[j.pais]){
+rankingPais[j.pais]={k:0,m:0};
+}
+
+rankingPais[j.pais].k+=j.k;
+rankingPais[j.pais].m+=j.m;
+
+/* ===== MEDALLAS ===== */
+
+let medalla="";
+if(index===0) medalla="🥇";
+if(index===1) medalla="🥈";
+if(index===2) medalla="🥉";
+
+/* ===== CLASES ===== */
+
+let clase = obtenerRareza(j);
+
+if(index===0){
+clase += " champion-glow";
+}
+
+/* ===== CARD HTML ===== */
+
+html+=`
+<div class="mvp-card ${clase}">
+<div class="mvp-rating">${rating}</div>
+<div style="font-size:22px">${medalla}</div>
+<img src="${j.foto}" class="foto">
+<div class="mvp-name">${j.n}</div>
+<div class="pais">${j.pais}</div>
+<div class="mvp-stats">
+<p>🏆 MVP: ${j.m}</p>
+<p>🔥 Kills: ${j.k}</p>
+</div>
+</div>
+`;
+
+});
+
+html+=`
+</div>
+<p style="margin-top:15px;color:gold;font-size:18px;">
+🏆 Victorias Totales ${year}: ${totalMVPYear}
+</p>
+</div>`;
+
+}
+
+/* ================= */
+/* 👑 RANKING GLOBAL PRO */
+/* ================= */
+
+let topArray = Object.keys(rankingGlobal).map(nombre=>{
+return {n:nombre,...rankingGlobal[nombre]};
+});
+
+/* ORDENAR POR SISTEMA PRO */
+topArray.sort((a,b)=> (b.k + b.m*10)-(a.k + a.m*10));
+
+/* 👑 CAMPEÓN 1000 KILLS */
+topArray.forEach(j=>{
+if(j.k >= 1000){
+mostrarCampeon(j.n);
+}
+});
+
+/* ⚡ CAMBIO DE LÍDER */
+if(topArray.length > 0){
+let nuevoTop = topArray[0].n;
+
+if(topActual && topActual !== nuevoTop){
+mostrarCambioTop(nuevoTop);
+}
+
+topActual = nuevoTop;
+}
+
+/* ===== TABLA GLOBAL ===== */
+
+html += `
+<div class="card">
+<h2 style="text-align:center;color:#00aaff;">
+📊 RANKING GLOBAL PRO
+</h2>
+
+<table style="width:100%;border-collapse:collapse;text-align:center;margin-top:20px;">
+<thead>
+<tr style="background:linear-gradient(45deg,#0011ff,#ff0000);color:white;">
+<th>#</th>
+<th>Jugador</th>
+<th>MVP</th>
+<th>Kills</th>
+<th>País</th>
+</tr>
+</thead>
+<tbody>
+`;
+
+topArray.forEach((j,index)=>{
+
+let color="";
+if(index===0) color="style='color:gold;font-weight:bold;'";
+if(index===1) color="style='color:silver;font-weight:bold;'";
+if(index===2) color="style='color:#cd7f32;font-weight:bold;'";
+
+html += `
+<tr ${color} style="border-bottom:1px solid #333;">
+<td>${index+1}</td>
+<td onclick="verPerfil('${j.n}')" style="cursor:pointer">${j.n}</td>
+<td>${j.m}</td>
+<td>
+<div class="kill-bar">
+<div class="kill-fill" style="width:${Math.min(100,j.k/10)}%"></div>
+</div>
+<span>${j.k}</span>
+</td>
+<td>${j.pais}</td>
+</tr>
+`;
+
+});
+
+html += `
+</tbody>
+</table>
+</div>
+`;
+
+/* ================= */
+/* 🌍 RANKING MUNDIAL POR PAÍS */
+/* ================= */
+
+html+=`
+<div class="card">
+<h2>🌍 RANKING MUNDIAL POR PAÍS</h2>
+<div class="mvp-grid">`;
+
+let paisArray=Object.keys(rankingPais).map(p=>{
+return {pais:p,...rankingPais[p]};
+});
+
+paisArray.sort((a,b)=>b.k-a.k);
+
+paisArray.forEach((p,index)=>{
+
+let medal="";
+if(index===0) medal="🥇";
+if(index===1) medal="🥈";
+if(index===2) medal="🥉";
+
+html+=`
+<div class="mvp-card icon-card">
+<h3>${medal} ${p.pais}</h3>
+<p>🔥 Kills Totales: ${p.k}</p>
+<p>🏆 MVP Totales: ${p.m}</p>
+</div>
+`;
+
+});
+
+html+=`</div></div>`;
+
+/* ================= */
+/* MOSTRAR EN PANTALLA */
+/* ================= */
+
+document.getElementById("contenido").innerHTML=html;
+
+}
+/* ================= */
+/* 📊 VICTORIAS */
+/* ================= */
+
+function verVictorias(){
+
+let html = `
+<div class="card">
+<h1 style="text-align:center;color:red;text-shadow:0 0 20px red;">
+📊 VICTORIAS TOTALES
+</h1>
+`;
+
+let totalGlobal = 0;
+
+for(let year in datos){
+
+let total = 0;
+datos[year].forEach(j=> total += j.m);
+totalGlobal += total;
+
+html += `
+<div style="
+margin:25px 0;
+padding:20px;
+border-radius:15px;
+background:rgba(0,0,0,0.8);
+border:2px solid #0011ff;
+box-shadow:0 0 20px #0011ff;
+">
+<h2 style="color:#00aaff;">${year}</h2>
+<p style="font-size:22px;color:gold;">
+🏆 ${total} Victorias
+</p>
+</div>
+`;
+}
+
+html += `
+<div style="
+margin-top:40px;
+padding:25px;
+border-radius:20px;
+background:linear-gradient(45deg,#200000,#000);
+border:3px solid red;
+box-shadow:0 0 40px red;
+text-align:center;
+">
+<h2 style="color:#00aaff;">🌎 TOTAL GLOBAL</h2>
+<p style="font-size:32px;color:red;font-weight:bold;">
+🏆 ${totalGlobal} Victorias Totales
+</p>
+</div>
+`;
+
+html += `
+<br>
+<button class="back" onclick="mostrar('menu')">⬅ Volver</button>
+</div>
+`;
+
+document.getElementById("contenidoVictorias").innerHTML = html;
+mostrar("victorias");
+}
+function lanzarFuegos(){
+for(let i=0;i<15;i++){
+let f=document.createElement("div");
+f.className="firework";
+f.style.left=Math.random()*window.innerWidth+"px";
+f.style.top=Math.random()*window.innerHeight+"px";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1000);
+}
+}
+
+function verGraficos(){
+
+let pantalla=document.createElement("div");
+pantalla.className="pack-screen";
+
+let canvas=document.createElement("canvas");
+canvas.width=1000;
+canvas.height=600;
+pantalla.appendChild(canvas);
+
+document.body.appendChild(pantalla);
+
+
+let ctx=canvas.getContext("2d");
+
+let ranking={};
+
+for(let year in datos){
+datos[year].forEach(j=>{
+if(!ranking[j.n]) ranking[j.n]=0;
+ranking[j.n]+=j.k;
+});
+}
+
+let jugadores=Object.keys(ranking)
+.sort((a,b)=>ranking[b]-ranking[a])
+.slice(0,5);
+
+let progreso=0;
+
+
+function draw(){
+
+ctx.fillStyle="black";
+ctx.fillRect(0,0,1000,600);
+
+ctx.font="28px Orbitron";
+ctx.fillStyle="gold";
+ctx.fillText("🏆 TOP GLOBAL DC",350,60);
+
+jugadores.forEach((name,i)=>{
+
+let valor=ranking[name];
+let ancho=(valor/4)*progreso;
+
+ctx.fillStyle="red";
+ctx.fillRect(200,i*90+120,ancho,40);
+
+ctx.fillStyle="white";
+ctx.fillText(name+" - "+valor+" KILLS",200,i*90+110);
+});
+
+progreso+=0.02;
+if(progreso<=1) requestAnimationFrame(draw);
+}
+
+draw();
+
+pantalla.onclick=()=>pantalla.remove();
+}
+
+function mostrarCambioTop(nombre){
+
+narrar("Nuevo líder del ranking. " + nombre);
+
+let overlay=document.createElement("div");
+overlay.className="leader-overlay";
+overlay.innerHTML=`
+<div class="leader-box">
+⚡ NUEVO LÍDER ⚡
+<div class="leader-name">${nombre}</div>
+</div>
+`;
+
+document.body.appendChild(overlay);
+
+lanzarFuegos();
+
+setTimeout(()=>overlay.remove(),3000);
+}
+
+function abrirPack(){
+
+let pantalla=document.createElement("div");
+pantalla.className="pack-screen";
+
+pantalla.innerHTML=`
+<div class="pack" id="sobre">
+💎 ULTIMATE DC PACK
+</div>
+`
+;
+
+document.body.appendChild(pantalla);
+
+document.getElementById("sobre").onclick=()=>{
+
+document.getElementById("sobre").classList.add("reveal");
+
+setTimeout(()=>{
+
+let jugadores=[];
+
+for(let year in datos){
+datos[year].forEach(j=>jugadores.push(j));
+}
+
+jugadores.sort(()=>Math.random()-0.5);
+let seleccion = jugadores.slice(0,3);
+
+pantalla.innerHTML="<div style='display:flex;gap:40px;'>";
+
+seleccion.forEach((j,i)=>{
+
+let rareza = obtenerRareza(j);
+
+setTimeout(()=>{
+
+pantalla.innerHTML+=`
+<div class="mvp-card ${rareza} champion-glow" style="width:250px">
+<div class="season-badge">SEASON PRO</div>
+<div class="mvp-rating">${Math.min(99,Math.round(j.k/2+j.m*3))}</div>
+<img src="${j.foto}" class="foto">
+<div class="mvp-name">${j.n}</div>
+<div class="pais">${j.pais}</div>
+<p>🔥 ${j.k}</p>
+<p>🏆 ${j.m}</p>
+<br><br>
+<button onclick="cerrarPantalla()">⬅ Volver</button>
+</div>
+`;
+
+}, i*1200);
+
+});
+
+},1000);
+};
+}
+
+
+function mostrarCampeon(nombre){
+
+if(campeonesMostrados[nombre]) return;
+
+campeonesMostrados[nombre] = true;
+localStorage.setItem("campeones", JSON.stringify(campeonesMostrados));
+
+let pantalla=document.createElement("div");
+pantalla.className="champion-screen";
+pantalla.innerHTML=`
+<div class="champion-box">
+👑 CAMPEÓN MUNDIAL 👑
+<div class="champion-name">${nombre}</div>
+🔥 1000 KILLS 🔥
+</div>
+`;
+
+const sonidoCampeon = new Audio("https://assets.mixkit.co/sfx/preview/mixkit-video-game-win-2016.mp3");
+sonidoCampeon.volume = 0.7;
+
+document.body.appendChild(pantalla);
+
+lanzarFuegos();
+
+setTimeout(()=>pantalla.remove(),5000);
+}
+
+function siguienteTemporada(){
+temporadaActual++;
+localStorage.setItem("temporada", temporadaActual);
+alert("🎖 Nueva Temporada "+temporadaActual+" iniciada");
+}
+
+function verPerfil(nombre){
+
+let jugadorData = {m:0,k:0,pais:""};
+
+for(let year in datos){
+datos[year].forEach(j=>{
+if(j.n === nombre){
+jugadorData.m += j.m;
+jugadorData.k += j.k;
+jugadorData.pais = j.pais;
+}
+});
+}
+
+let pantalla=document.createElement("div");
+pantalla.className="pack-screen";
+
+pantalla.innerHTML=`
+<div class="mvp-card icon-card champion-glow" style="width:350px">
+<h2>${nombre}</h2>
+<p>🌎 ${jugadorData.pais}</p>
+<p>🏆 MVP Totales: ${jugadorData.m}</p>
+<p>🔥 Kills Totales: ${jugadorData.k}</p>
+<p>⚡ Rating Global: ${Math.min(99,Math.round(jugadorData.k/10 + jugadorData.m*2))}</p>
+</div>
+`;
+
+let temporadasJugadas = 0;
+
+for(let year in datos){
+datos[year].forEach(j=>{
+if(j.n === nombre){
+temporadasJugadas++;
+}
+});
+}
+
+let promedioKills = (jugadorData.k / temporadasJugadas).toFixed(1);
+let kd = (jugadorData.k / (jugadorData.m || 1)).toFixed(2);
+
+document.body.appendChild(pantalla);
+pantalla.onclick=()=>pantalla.remove();
+}
+
+function evolucionJugador(){
+
+let nombre = prompt("Ingresa nombre exacto del jugador:");
+if(!nombre) return;
+
+let temporadas=[];
+let kills=[];
+
+for(let year in datos){
+datos[year].forEach(j=>{
+if(j.n === nombre){
+temporadas.push(year);
+kills.push(j.k);
+}
+});
+}
+
+if(temporadas.length === 0){
+alert("Jugador no encontrado");
+return;
+}
+
+let pantalla=document.createElement("div");
+pantalla.className="pack-screen";
+
+let canvas=document.createElement("canvas");
+canvas.width=900;
+canvas.height=500;
+
+pantalla.appendChild(canvas);
+document.body.appendChild(pantalla);
+
+let ctx=canvas.getContext("2d");
+
+let progreso=0;
+
+function draw(){
+
+ctx.clearRect(0,0,900,500);
+
+ctx.beginPath();
+ctx.moveTo(100,400 - kills[0]*2);
+
+kills.forEach((k,i)=>{
+let x = 100 + i*150;
+let y = 400 - k*2*progreso;
+ctx.lineTo(x,y);
+
+ctx.fillStyle="gold";
+ctx.beginPath();
+ctx.arc(x,y,6,0,Math.PI*2);
+ctx.fill();
+
+ctx.fillStyle="white";
+ctx.fillText(temporadas[i],x-15,430);
+});
+
+ctx.strokeStyle="red";
+ctx.lineWidth=3;
+ctx.stroke();
+
+progreso+=0.02;
+if(progreso<=1) requestAnimationFrame(draw);
+}
+
+draw();
+
+pantalla.onclick=()=>pantalla.remove();
+}
+
+function obtenerRareza(j){
+
+let score = j.k + j.m*15;
+
+if(score >= 400) return "legend-card";
+if(score >= 250) return "icon-card";
+if(score >= 120) return "toty-card";
+return "normal-card";
+
+}
+
+function predecirCampeon(){
+
+let ranking={};
+
+for(let year in datos){
+datos[year].forEach(j=>{
+if(!ranking[j.n]) ranking[j.n]=0;
+ranking[j.n]+= (j.k + j.m*20);
+});
+}
+
+let prediccion = Object.keys(ranking).sort((a,b)=>ranking[b]-ranking[a])[0];
+
+alert("🤖 IA predice que el próximo campeón será: " + prediccion);
+narrar("La inteligencia artificial predice que el próximo campeón será " + prediccion);
+}
+
+function modoChampions(){
+
+let ranking={};
+
+for(let year in datos){
+datos[year].forEach(j=>{
+if(!ranking[j.n]) ranking[j.n]=0;
+ranking[j.n]+= (j.k + j.m*15);
+});
+}
+
+let clasificados = Object.keys(ranking)
+.sort((a,b)=>ranking[b]-ranking[a])
+.slice(0,8);
+
+let pantalla=document.createElement("div");
+pantalla.className="pack-screen";
+
+let html=`
+<h1 style="color:gold;">🏆 CHAMPIONS DC</h1>
+<div class="card">
+<h2>📋 Participantes Oficiales</h2>
+<table style="width:100%;border-collapse:collapse;text-align:center;">
+<tr style="background:linear-gradient(45deg,#0011ff,#ff0000);">
+<th>#</th>
+<th>Jugador</th>
+<th>Puntos</th>
+</tr>
+`;
+
+clasificados.forEach((j,i)=>{
+html+=`
+<tr style="border-bottom:1px solid #333;">
+<td>${i+1}</td>
+<td>${j}</td>
+<td>${ranking[j]}</td>
+</tr>
+`;
+});
+
+html+=`
+</table>
+<br><br>
+<button onclick="simularTorneo()">🎮 Simular Final</button>
+</div>
+<br><button class="back" onclick="cerrarPantalla()">⬅ Volver</button>
+`;
+
+pantalla.innerHTML=html;
+document.body.appendChild(pantalla);
+}
+
+function rankingTemporada(year){
+
+if(!datos[year]) return alert("Temporada no existe");
+
+let jugadores = [...datos[year]].sort(ordenar);
+
+let pantalla=document.createElement("div");
+pantalla.className="pack-screen";
+
+let html="<h1>🏆 Ranking "+year+"</h1>";
+
+jugadores.forEach((j,i)=>{
+html+=`<p>${i+1}. ${j.n} - ${j.k} kills</p>`;
+});
+
+pantalla.innerHTML=html;
+document.body.appendChild(pantalla);
+pantalla.onclick=()=>pantalla.remove();
+}
+
+function transferirJugador(nombre,nuevoPais){
+
+for(let year in datos){
+datos[year].forEach(j=>{
+if(j.n===nombre){
+j.pais=nuevoPais;
+}
+});
+}
+
+alert(nombre+" ahora juega para "+nuevoPais);
+}
+
+
+function tablaSudamericana(){
+
+let rankingPais={};
+
+for(let year in datos){
+datos[year].forEach(j=>{
+if(!rankingPais[j.pais]){
+rankingPais[j.pais]={k:0,m:0};
+}
+rankingPais[j.pais].k+=j.k;
+rankingPais[j.pais].m+=j.m;
+});
+}
+
+let paisArray = Object.keys(rankingPais).map(p=>({
+pais:p,
+...rankingPais[p]
+}));
+
+paisArray.sort((a,b)=> (b.k + b.m*10)-(a.k + a.m*10));
+
+let pantalla=document.createElement("div");
+pantalla.className="pack-screen";
+
+let html=`
+<h1 style="color:gold;">🏆 CONMEBOL DC</h1>
+<table style="width:80%;border-collapse:collapse;text-align:center;background:black;">
+<tr style="background:linear-gradient(45deg,#0011ff,#ff0000);">
+<th>#</th>
+<th>País</th>
+<th>MVP</th>
+<th>Kills</th>
+<th>Puntos</th>
+</tr>
+`;
+
+paisArray.forEach((p,i)=>{
+
+let puntos = p.k + p.m*10;
+
+html+=`
+<tr style="border-bottom:1px solid #333;">
+<td>${i+1}</td>
+<td>${p.pais}</td>
+<td>${p.m}</td>
+<td>${p.k}</td>
+<td>${puntos}</td>
+</tr>
+`;
+});
+
+html+=`</table>`;
+
+pantalla.innerHTML=html;
+document.body.appendChild(pantalla);
+pantalla.onclick=()=>pantalla.remove();
+}
+
+function abrirMercado(){
+
+let pantalla=document.createElement("div");
+pantalla.className="pack-screen";
+
+let jugadores=[];
+
+for(let year in datos){
+datos[year].forEach(j=>jugadores.push(j));
+}
+
+jugadores.sort(()=>Math.random()-0.5);
+jugadores = jugadores.slice(0,8);
+
+let html="<h1>💰 MERCADO MANAGER</h1>";
+
+jugadores.forEach(j=>{
+
+let precio = (j.k + j.m*20)*100;
+
+/* 🔥 BOTON VOLVER AGREGADO */
+html+=`
+<br><br>
+<button class="back" onclick="cerrarPantalla()">⬅ Volver</button>
+`;
+
+html+=`
+<div class="mvp-card icon-card" style="width:260px; margin:15px auto;">
+<h3>${j.n}</h3>
+<p>${j.pais}</p>
+<p>🔥 ${j.k}</p>
+<p>💰 Precio: ${precio}</p>
+<button onclick="ficharJugador('${j.n}',${precio})">Fichar</button>
+</div>
+`;
+});
+
+
+pantalla.innerHTML=html;
+document.body.appendChild(pantalla);
+
+}
+
+
+function comprarJugador(nombre,precio){
+
+if(monedas >= precio){
+monedas -= precio;
+localStorage.setItem("monedas", monedas);
+actualizarMonedas();
+alert("🔥 Fichaste a "+nombre);
+}else{
+alert("❌ No tienes suficientes monedas");
+
+}
+}
+
+
+function simularTorneo(){
+
+let ranking={};
+
+for(let year in datos){
+datos[year].forEach(j=>{
+if(!ranking[j.n]) ranking[j.n]=0;
+ranking[j.n]+= (j.k + j.m*15);
+});
+}
+
+let orden = Object.keys(ranking).sort((a,b)=>ranking[b]-ranking[a]);
+
+let finalistas = orden.slice(0,2);
+
+let ganador = finalistas[Math.floor(Math.random()*2)];
+
+let pantalla=document.createElement("div");
+pantalla.className="champion-screen";
+pantalla.innerHTML=`
+<div class="champion-box">
+🏆 FINAL DC 🏆
+<div style="font-size:30px;margin-top:20px;">
+${finalistas[0]} VS ${finalistas[1]}
+</div>
+<div class="champion-name">${ganador}</div>
+</div>
+`;
+
+document.body.appendChild(pantalla);
+lanzarFuegos();
+
+setTimeout(()=>pantalla.remove(),6000);
+
+}
+
+function evolucionIA(){
+
+for(let year in datos){
+datos[year].forEach(j=>{
+let mejora=Math.floor(Math.random()*20);
+j.k+=mejora;
+});
+}
+
+alert("🤖 IA mejoró estadísticas de todos los jugadores");
+}
+
+function balonDeOro(){
+
+let pantalla=document.createElement("div");
+pantalla.className="pack-screen";
+
+let html="<h1>🏆 BALÓN DE ORO DC POR AÑO</h1>";
+
+for(let year in datos){
+
+let jugadores=[...datos[year]].sort((a,b)=>
+(b.k + b.m*20)-(a.k + a.m*20)
+);
+
+let top3=jugadores.slice(0,3);
+
+html+=`
+<div class="card">
+<h2>⭐ ${year}</h2>
+<div class="mvp-grid">
+`;
+
+top3.forEach((j,index)=>{
+
+let clase = index===0 ? "gold-card champion-glow" : "icon-card";
+
+let titulo = index===0 ? "🏆 GANADOR" : "🥈 NOMINADO";
+
+html+=`
+<div class="mvp-card ${clase}">
+<div style="font-size:18px">${titulo}</div>
+<img src="${j.foto}" class="foto">
+<div class="mvp-name">${j.n}</div>
+<div class="pais">${j.pais}</div>
+<div class="mvp-stats">
+<p>🏆 MVP: ${j.m}</p>
+<p>🔥 Kills: ${j.k}</p>
+</div>
+</div>
+`;
+
+});
+
+html+=`
+</div>
+</div>
+`;
+
+}
+
+html+=`<br><button class="back" onclick="cerrarPantalla()">⬅ Volver</button>`;
+
+pantalla.innerHTML=html;
+document.body.appendChild(pantalla);
+
+}
+
+
+
+function ficharJugador(nombre,precio){
+
+if(modoCarrera.presupuesto >= precio){
+
+modoCarrera.presupuesto -= precio;
+modoCarrera.plantilla.push(nombre);
+
+guardarCarrera();
+
+alert("🔥 Fichaste a "+nombre);
+
+}else{
+alert("❌ Presupuesto insuficiente");
+}
+}
+
+function verPlantilla(){
+
+let lista = modoCarrera.plantilla.map(j=>"<p>"+j+"</p>").join("");
+
+alert("👥 Plantilla:\n\n"+modoCarrera.plantilla.join("\n"));
+}
+
+
+function crearPantalla(contenidoHTML){
+
+let pantalla=document.createElement("div");
+pantalla.className="pack-screen";
+
+pantalla.innerHTML = `
+<div style="text-align:center">
+${contenidoHTML}
+<br><br>
+<button class="back" onclick="cerrarPantalla()">⬅ Volver</button>
+</div>
+`;
+
+document.body.appendChild(pantalla);
+
+}
+
+function abrirRooster(){
+
+let pantalla=document.createElement("div");
+pantalla.className="pack-screen";
+
+let equipos = {
+"RED DC": {
+logo:"img/red.png",
+jugadores:[
+{nombre:"DC DRAGO",foto:"img/drago.jpg",mvp:3,pais:"🇵🇪 Perú",rol:"IGL y Granadier"},
+{nombre:"DC VIDAL",foto:"img/vidal.jpg",mvp:9,pais:"🇺🇾 Uruguay",rol:"Soporte"},
+{nombre:"DC PATÓN",foto:"img/caleb.jpg",mvp:15,pais:"🇵🇪 Perú",rol:"IGL y Rusher L1"},
+{nombre:"DC MAXII",foto:"img/maxii.jpg",mvp:0,pais:"🇦🇷 Argentina",rol:"Granadier"},
+{nombre:"DC SEBAS JE",foto:"img/sebas.jpg",mvp:2,pais:"🇵🇪 Perú",rol:"Rusher L2"},
+{nombre:"DC KETIÑA",foto:"img/jairus.jpg",mvp:1,pais:"🇦🇷 Argentina",rol:"Rusher L1"}
+]
+},
+"WHITE DC": {
+logo:"img/white.png",
+jugadores:[
+{nombre:"DC FACU",foto:"img/facu.jpg",mvp:5,pais:"🇦🇷 Argentina",rol:"Rusher L1"},
+{nombre:"DC JESU",foto:"img/jesu.jpg",mvp:4,pais:"🇨🇱 Chile",rol:"Soporte"},
+{nombre:"DC JONY",foto:"img/jony.jpg",mvp:0,pais:"🇦🇷 Argentina",rol:"Rusher L2"},
+{nombre:"DC MANX",foto:"img/lucas.jpg",mvp:0,pais:"🇨🇱 Chile",rol:"Rusher L2"},
+{nombre:"DC BELTRAN7",foto:"img/beltran.jpg",mvp:0,pais:"🇦🇷 Argentina",rol:"Granadier"},
+{nombre:"DC KEVIN",foto:"img/kevin.jpg",mvp:1,pais:"🇦🇷 Argentina",rol:"Soporte"}
+]
+},
+"BLACK DC": {
+logo:"img/black.png",
+jugadores:[
+{nombre:"DC MAIK",foto:"img/maicol.jpg",mvp:0,pais:"🇵🇪 Perú",rol:"IGL y Soporte"},
+{nombre:"DC RUIZZ",foto:"img/mau.jpg",mvp:1,pais:"🇦🇷 Argentina",rol:"Sorporte"},
+{nombre:"DC TCULIÉ",foto:"img/benja.jpg",mvp:6,pais:"🇦🇷 Argentina",rol:"Rusher L1 o L2"},
+{nombre:"DC DAGXZK1NG",foto:"img/dago.jpg",mvp:5,pais:"🇨🇱 Chile",rol:"Rusher L1"},
+{nombre:"DC REVEN",foto:"img/reven.jpg",mvp:0,pais:"🇦🇷 Argentina",rol:"Granadier"},
+{nombre:"DC VAKITA",foto:"img/vakita.jpg",mvp:0,pais:"🇵🇪 Perú",rol:"Rusher L2"}
+]
+}
+};
+
+let html = `<h1 style="color:#00aaff;">👥 ROOSTER DC</h1>`;
+
+for(let equipo in equipos){
+
+html += `
+<h2 style="margin-top:50px; color:white;">${equipo}</h2>
+
+<div class="team-logo-container">
+    <img src="${equipos[equipo].logo}">
+</div>
+
+<div class="roster-container">
+`;
+
+equipos[equipo].jugadores.forEach(jugador => {
+
+html += `
+<div class="team-card">
+
+    <img src="${jugador.foto}" 
+    style="width:110px;height:110px;border-radius:50%;object-fit:cover;margin-bottom:15px;border:3px solid #00aaff;">
+
+    <h3 style="color:white;">${jugador.nombre}</h3>
+    <p style="color:#00aaff;">${jugador.pais}</p>
+    <p style="color:gold;">⭐ MVP: ${jugador.mvp} veces</p>
+    <div class="rol-badge">${jugador.rol}</div>
+
+</div>
+`;
+
+});
+
+html += `</div>`;
+}
+
+html += `<br><button class="back" onclick="cerrarPantalla()">⬅ Volver</button>`;
+
+pantalla.innerHTML = html;
+document.body.appendChild(pantalla);
+}
+let zoomLevel = 1;
+
+function zoomIn(){
+    zoomLevel += 0.1;
+    aplicarZoom();
+}
+
+function zoomOut(){
+    zoomLevel -= 0.1;
+    if(zoomLevel < 0.6) zoomLevel = 0.6;
+    aplicarZoom();
+}
+
+function aplicarZoom(){
+    document.documentElement.style.zoom = zoomLevel;
+}
+
+</script>
+</body>
+</html>
